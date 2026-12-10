@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Franja Libre 2027-1 · Campus Concá UAQ</title>
-<meta name="description" content="Talleres de martes y jueves, Feria de Saberes, caminatas y festejos. Inscríbete y entra al grupo de WhatsApp de tu taller.">
+<meta name="description" content="Talleres de martes y jueves, Feria de Saberes y festejos. Inscríbete y entra al grupo de WhatsApp de tu taller.">
 <meta name="theme-color" content="#0B563F">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Franja Libre 2027-1 · Campus Concá">
-<meta property="og:description" content="Talleres de martes y jueves, Feria de Saberes, caminatas y festejos. Inscríbete y entra al grupo de WhatsApp de tu taller.">
+<meta property="og:description" content="Talleres de martes y jueves, Feria de Saberes y festejos. Inscríbete y entra al grupo de WhatsApp de tu taller.">
 <meta property="og:url" content="https://franjalibre.campusconcauaq.workers.dev/">
 <meta property="og:image" content="https://franjalibre.campusconcauaq.workers.dev/portada-2027-1.jpg">
 <meta property="og:image:width" content="1200">
@@ -42,14 +42,10 @@
     "titulo": "Feria de Intercambio de Saberes",
     "texto": "Un día en que la gente del campus se enseña entre sí. Los talleres de esta edición se anuncian pronto."
   },
-  "caminatas": [
-    {"sem": "Sáb", "dia": "16", "mes": "Ene", "pie": "1.ª caminata"},
-    {"sem": "Sáb", "dia": "13", "mes": "Feb", "pie": "2.ª caminata"},
-    {"sem": "Sáb", "dia": "13", "mes": "Mar", "pie": "3.ª caminata"}
-  ],
   "festejos": [
     {"sem": "Jue", "dia": "11", "mes": "Feb", "titulo": "Día del amor y la amistad", "icono": "💛"},
-    {"sem": "Jue", "dia": "29", "mes": "Abr", "titulo": "Día del niño", "icono": "🎈"}
+    {"sem": "Jue", "dia": "29", "mes": "Abr", "titulo": "Día del niño", "icono": "🎈"},
+    {"sem": "Jue", "dia": "20", "mes": "May", "titulo": "Día del estudiante", "icono": "🎓"}
   ]
 }
 </script>
@@ -173,14 +169,6 @@ a { color:inherit; }
 .feria .fila { display:flex; gap:18px; align-items:flex-start; }
 .feria .ficha { --fc:var(--vp); transform:rotate(-4deg); margin-top:4px; }
 
-.camina { background:var(--vp); color:var(--cs); padding-top:34px; }
-.sierra { position:absolute; left:0; right:0; top:-43px; width:100%; height:44px; display:block; fill:var(--vp); }
-.camina .ojo { color:var(--oc); }
-.camina p.txt { color:rgba(247,244,228,.86); }
-.salidas { display:flex; flex-wrap:wrap; gap:14px; margin-top:22px; }
-.salida { text-align:center; }
-.salida .ficha { --fc:var(--vv); }
-.salida span { display:block; font-size:13.5px; font-weight:600; color:var(--vc); margin-top:9px; }
 
 .festejos .sec-sub { margin-bottom:24px; }
 .fiestas { display:grid; gap:14px; max-width:760px; margin:0 auto; }
@@ -261,7 +249,6 @@ footer a { display:inline-block; padding:12px 6px; }
   <nav class="saltos" aria-label="Secciones">
     <a href="#talleres">Talleres</a>
     <a href="#feria">Feria de Saberes</a>
-    <a href="#caminatas">Caminatas</a>
     <a href="#festejos">Festejos</a>
   </nav>
   <div class="franjas" aria-hidden="true"></div>
@@ -279,16 +266,6 @@ footer a { display:inline-block; padding:12px 6px; }
 
   <section class="banda feria" id="feria">
     <div class="wrap"><div class="fila" id="feria-in"></div></div>
-  </section>
-
-  <section class="banda camina" id="caminatas">
-    <svg class="sierra" viewBox="0 0 1200 44" preserveAspectRatio="none" aria-hidden="true"><path d="M0 44V30l70-16 60 12 90-24 80 22 70-10 95 18 85-28 75 20 90-14 80 18 95-24 85 16 70-8 55 12 100-18v48z"/></svg>
-    <div class="wrap">
-      <p class="ojo">Grupo de Excursionismo</p>
-      <h2>Caminatas</h2>
-      <p class="txt">Tres salidas en sábado durante el semestre.</p>
-      <div class="salidas" id="salidas"></div>
-    </div>
   </section>
 
   <section class="sec festejos" id="festejos">
@@ -407,7 +384,6 @@ function pintarTalleres() {
 function pintarEventos() {
   const f = D.feria;
   $('feria-in').innerHTML = ficha(f.fecha) + '<div><p class="ojo">Para apartar el día</p><h2>' + esc(f.titulo) + '</h2><p class="txt">' + esc(f.texto) + '</p></div>';
-  $('salidas').innerHTML = D.caminatas.map(c => '<div class="salida">' + ficha(c) + '<span>' + esc(c.pie) + '</span></div>').join('');
   $('fiestas').innerHTML = D.festejos.map(x => '<div class="fiesta">' + ficha(x) + '<h3><span aria-hidden="true">' + x.icono + '</span>' + esc(x.titulo) + '</h3></div>').join('');
 }
 
