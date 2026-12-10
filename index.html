@@ -40,7 +40,14 @@
   "feria": {
     "fecha": {"sem": "Jue", "dia": "14", "mes": "Ene"},
     "titulo": "Feria de Intercambio de Saberes",
-    "texto": "Un día en que la gente del campus se enseña entre sí. Los talleres de esta edición se anuncian pronto."
+    "texto": "Un día para aprender de la gente del campus. Elige un taller, llega con curiosidad y llévate algo nuevo.",
+    "talleres": [
+      {"nombre": "Método Wim Hof",        "quien": "Sheila",      "icono": "🧊", "texto": "Respiración y frío para conocer tu cuerpo. Aprende a respirar con calma y a aguantar el agua fría."},
+      {"nombre": "Fotografía",            "quien": "Ulises",      "icono": "📷", "texto": "Mira tu entorno con otros ojos. Trucos sencillos para tomar mejores fotos con tu celular."},
+      {"nombre": "Construcción con barro", "quien": "Don Alfredo", "icono": "🧱", "texto": "Mete las manos en la tierra. Conoce cómo se construye con barro, como se ha hecho por generaciones en la región."},
+      {"nombre": "Papel reciclado",       "quien": "Miranda",     "icono": "📄", "texto": "Convierte papel usado en hojas nuevas. Sales con tu propia hoja hecha a mano."},
+      {"nombre": "Taller ambiental",      "quien": "Jhoana",      "icono": "🌱", "texto": "Ideas prácticas para cuidar el lugar donde vivimos y estudiamos."}
+    ]
   },
   "festejos": [
     {"sem": "Jue", "dia": "11", "mes": "Feb", "titulo": "Día del amor y la amistad", "icono": "💛"},
@@ -168,6 +175,12 @@ a { color:inherit; }
 .feria { background:var(--oc); color:var(--vp); }
 .feria .fila { display:flex; gap:18px; align-items:flex-start; }
 .feria .ficha { --fc:var(--vp); transform:rotate(-4deg); margin-top:4px; }
+.saberes { display:grid; grid-template-columns:repeat(auto-fill, minmax(250px, 1fr)); gap:12px; margin-top:24px; }
+.saber { background:rgba(255,255,255,.55); border-radius:16px; padding:14px 16px; }
+.saber h3 { font-family:var(--serif); font-weight:800; font-size:18px; line-height:1.2; }
+.saber h3 span { margin-right:6px; }
+.saber .quien { font-size:13.5px; font-weight:600; color:var(--verde); margin-top:2px; }
+.saber p { font-size:14.5px; margin-top:6px; }
 
 
 .festejos .sec-sub { margin-bottom:24px; }
@@ -265,7 +278,7 @@ footer a { display:inline-block; padding:12px 6px; }
   </section>
 
   <section class="banda feria" id="feria">
-    <div class="wrap"><div class="fila" id="feria-in"></div></div>
+    <div class="wrap"><div class="fila" id="feria-in"></div><div class="saberes" id="saberes"></div></div>
   </section>
 
   <section class="sec festejos" id="festejos">
@@ -384,6 +397,7 @@ function pintarTalleres() {
 function pintarEventos() {
   const f = D.feria;
   $('feria-in').innerHTML = ficha(f.fecha) + '<div><p class="ojo">Para apartar el día</p><h2>' + esc(f.titulo) + '</h2><p class="txt">' + esc(f.texto) + '</p></div>';
+  $('saberes').innerHTML = (f.talleres || []).map(t => '<div class="saber"><h3><span aria-hidden="true">' + t.icono + '</span>' + esc(t.nombre) + '</h3><p class="quien">con ' + esc(t.quien) + '</p><p>' + esc(t.texto) + '</p></div>').join('');
   $('fiestas').innerHTML = D.festejos.map(x => '<div class="fiesta">' + ficha(x) + '<h3><span aria-hidden="true">' + x.icono + '</span>' + esc(x.titulo) + '</h3></div>').join('');
 }
 
