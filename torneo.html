@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Torneo de mesa · Franja Libre 2027-1 · Campus Concá UAQ</title>
+<meta name="description" content="Ping pong y futbolito: cada salón saca a su campeón y se enfrentan en el torneo de la Franja Libre. Inscripción y cuadro del torneo.">
+<meta name="theme-color" content="#0B563F">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Torneo de mesa · Franja Libre 2027-1">
+<meta property="og:description" content="Ping pong y futbolito: cada salón saca a su campeón. Inscripción y cuadro del torneo.">
+<meta property="og:url" content="https://franjalibre.campusconcauaq.workers.dev/torneo">
+<meta property="og:image" content="https://franjalibre.campusconcauaq.workers.dev/portada-2027-1.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,900;1,9..144,400;1,9..144,900&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="icono-192.png">
+
+<!-- ============================================================
+     DATOS DEL TORNEO. Fechas y textos se editan solo aquí.
+     Los salones y categorías salen de la pestaña «Categorías» de
+     la hoja del torneo; la lista de abajo solo se usa en la vista
+     de prueba (mientras SCRIPT_URL esté vacía).
+     ============================================================ -->
+<script type="application/json" id="datos">
+{
+  "fechas": [
+    {"que": "Eliminatorias en cada salón", "cuando": "Por anunciar"},
+    {"que": "Cierre de inscripciones",     "cuando": "Por anunciar"},
+    {"que": "Torneo",                      "cuando": "Por anunciar · martes y jueves, 11:00–13:00"}
+  ],
+  "categorias_prueba": [
+    "Prepa 2", "Prepa 4", "Prepa 6", "PAS 2", "PAS 4", "PAS 6", "PAS 8",
+    "Agros · grupo 1", "Agros · grupo 2", "Agros · grupo 3"
+  ],
+  "libres_prueba": ["Administrativos", "Maestros"]
+}
+</script>
+
+<style>
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+:root {
+  --vp:#1A3A2A; --verde:#0B563F; --vv:#4A8C5C; --vc:#7AB88A;
+  --oc:#E8A85A; --oc-t:#8A5210; --cs:#F7F4E4; --papel:#FFFDF7;
+  --mar:#1A6B5A; --jue:#0D47A1; --mar-l:#E0F2F1; --jue-l:#E3F2FD;
+  --serif:'Fraunces', Georgia, 'Times New Roman', serif;
+  --sans:'Instrument Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+html { scroll-behavior:smooth; }
+body { font-family:var(--sans); font-size:16px; line-height:1.5; background:var(--cs); color:var(--vp); -webkit-text-size-adjust:100%; }
+.wrap { max-width:1040px; margin:0 auto; padding:0 16px; }
+:focus-visible { outline:3px solid var(--oc); outline-offset:2px; }
+[hidden] { display:none !important; }
+
+.prueba { background:#7A4A1A; color:#FFF3E0; text-align:center; font-size:13.5px; font-weight:600; padding:8px 12px; }
+
+header { background:var(--vp); color:var(--cs); text-align:center; padding:22px 16px 40px; position:relative; overflow:hidden; }
+header::before { content:''; position:absolute; top:-100px; right:-80px; width:300px; height:300px; border-radius:50%; background:radial-gradient(circle, rgba(232,168,90,.25), transparent 70%); }
+header > * { position:relative; }
+.volver { display:inline-block; font-size:13.5px; font-weight:600; color:var(--vc); text-decoration:none; margin-bottom:22px; }
+.volver:hover { color:var(--oc); }
+.ojo { font-size:12.5px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--oc); }
+h1 { font-family:var(--serif); font-weight:900; font-size:clamp(34px, 8vw, 56px); line-height:1.02; margin-top:8px; }
+h1 em { font-style:italic; color:var(--vc); }
+.lema { font-size:16px; color:rgba(247,244,228,.86); max-width:34em; margin:14px auto 0; }
+.juegos { display:flex; justify-content:center; flex-wrap:wrap; gap:10px; margin-top:20px; }
+.juego-pill { background:rgba(247,244,228,.1); border:1px solid rgba(247,244,228,.25); border-radius:40px; padding:8px 16px; font-size:14.5px; font-weight:600; }
+.juego-pill b { color:var(--oc); }
+
+.franja { height:12px; background:repeating-linear-gradient(115deg, var(--verde) 0 30px, var(--oc) 30px 60px, var(--jue) 60px 90px, var(--vp) 90px 120px); }
+
+.sec { padding:44px 0; }
+.sec-titulo { font-family:var(--serif); font-size:clamp(26px, 6vw, 36px); font-weight:900; line-height:1.1; text-align:center; }
+.sec-titulo em { font-style:italic; color:var(--vv); }
+.sec-sub { text-align:center; color:#4f6357; max-width:34em; margin:8px auto 0; font-size:15px; }
+
+.pasos { display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:14px; margin-top:26px; }
+.paso { background:var(--papel); border-radius:18px; padding:18px; box-shadow:0 2px 10px rgba(26,58,42,.06); }
+.paso b { display:inline-grid; place-content:center; width:34px; height:34px; border-radius:50%; background:var(--oc); color:#3A2A10; font-family:var(--serif); font-weight:900; font-size:18px; }
+.paso h3 { font-family:var(--serif); font-weight:700; font-size:19px; line-height:1.2; margin-top:10px; }
+.paso p { font-size:14.5px; margin-top:6px; color:#33473b; }
+
+.fechas { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-top:22px; }
+.fecha { background:#FDF0DC; color:var(--oc-t); border-radius:12px; padding:8px 14px; font-size:14px; }
+.fecha b { color:var(--vp); }
+
+.registro { background:var(--papel); border-radius:22px; padding:24px 18px; max-width:560px; margin:26px auto 0; box-shadow:0 4px 18px rgba(26,58,42,.08); }
+.tabs { display:grid; grid-template-columns:1fr 1fr; gap:8px; background:var(--cs); border-radius:14px; padding:5px; }
+.tab { appearance:none; border:0; background:transparent; border-radius:10px; padding:11px 8px; font:600 15px var(--sans); color:var(--vp); cursor:pointer; }
+.tab[aria-selected="true"] { background:var(--verde); color:#fff; }
+.tab small { display:block; font-weight:500; font-size:12.5px; opacity:.8; }
+.campo { margin-top:16px; border:0; }
+.campo label, .campo legend { display:block; font-weight:600; font-size:14.5px; margin-bottom:6px; }
+.campo input, .campo select { width:100%; padding:12px 14px; font-size:16px; font-family:var(--sans); color:var(--vp); background:#fff; border:1.5px solid #cfd5cc; border-radius:12px; }
+.campo input:focus, .campo select:focus { border-color:var(--verde); outline:none; }
+.pista { font-size:13px; color:#5b6e62; margin-top:5px; }
+.error { color:#A33A1A; font-weight:600; font-size:14.5px; min-height:1.4em; margin-top:14px; }
+.btn { appearance:none; border:0; cursor:pointer; background:var(--verde); color:#fff; font:700 16px var(--sans); border-radius:40px; padding:14px 22px; width:100%; margin-top:6px; }
+.btn:disabled { opacity:.6; cursor:wait; }
+.exito { text-align:center; padding:10px 4px; }
+.exito .big { font-size:44px; }
+.exito h3 { font-family:var(--serif); font-weight:900; font-size:26px; margin-top:4px; }
+.exito p { margin-top:8px; }
+.btn-claro { background:transparent; color:var(--verde); border:1.5px solid var(--verde); margin-top:16px; }
+
+.cuadro-sec { background:var(--vp); color:var(--cs); }
+.cuadro-sec .sec-titulo em { color:var(--vc); }
+.cuadro-sec .sec-sub { color:rgba(247,244,228,.8); }
+.cuadro-sec .tabs { background:rgba(247,244,228,.1); max-width:420px; margin:22px auto 0; }
+.cuadro-sec .tab { color:var(--cs); }
+.cuadro-sec .tab[aria-selected="true"] { background:var(--oc); color:#3A2A10; }
+.llave-caja { margin-top:24px; }
+.llave { display:flex; gap:22px; overflow-x:auto; padding:6px 2px 18px; scroll-snap-type:x proximity; }
+.ronda { display:flex; flex-direction:column; min-width:190px; scroll-snap-align:start; }
+.ronda h4 { font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--oc); text-align:center; margin-bottom:12px; }
+.partidos { flex:1; display:flex; flex-direction:column; justify-content:space-around; gap:14px; }
+.partido { background:var(--papel); color:var(--vp); border-radius:12px; overflow:hidden; font-size:14px; box-shadow:0 2px 8px rgba(0,0,0,.2); }
+.lado { display:flex; justify-content:space-between; gap:6px; padding:8px 11px; min-height:37px; }
+.lado + .lado { border-top:1px solid #e6e2d3; }
+.lado.gana { font-weight:700; background:#EAF4EC; }
+.lado.gana::after { content:'✓'; color:var(--verde); }
+.lado.pierde { color:#8d9a91; text-decoration:line-through; }
+.lado.vacio, .lado.pase { color:#9aa59d; font-style:italic; }
+.campeon { text-align:center; min-width:150px; }
+.campeon .partidos { align-items:center; }
+.campeon .copa { font-size:44px; }
+.campeon b { display:block; font-family:var(--serif); font-size:20px; line-height:1.15; color:var(--oc); margin-top:4px; }
+.inscritos { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:16px; }
+.chip { background:rgba(247,244,228,.12); border:1px solid rgba(247,244,228,.22); border-radius:30px; padding:6px 13px; font-size:14px; }
+.chip small { color:var(--vc); margin-left:4px; }
+.chip.falta { border-style:dashed; color:rgba(247,244,228,.6); }
+.nota { text-align:center; font-size:14px; color:rgba(247,244,228,.75); margin-top:14px; }
+
+footer { background:#13291e; color:var(--vc); text-align:center; padding:24px 16px 28px; font-size:13.5px; }
+footer a { color:var(--vc); }
+footer strong { color:var(--oc); }
+</style>
+</head>
+<body>
+
+<div class="prueba" id="prueba" hidden>Vista de prueba · la inscripción todavía no guarda en la hoja y el cuadro es un ejemplo</div>
+
+<header>
+  <a class="volver" href="./">← Franja Libre 2027-1</a>
+  <p class="ojo">Torneo de mesa</p>
+  <h1>Campeones <em>del campus</em></h1>
+  <p class="lema">Cada salón saca a su campeón. Luego se enfrentan todos en una sola llave, junto con los equipos de administrativos y maestros.</p>
+  <div class="juegos">
+    <span class="juego-pill">🏓 Ping pong · <b>individual</b></span>
+    <span class="juego-pill">⚽ Futbolito · <b>en parejas</b></span>
+  </div>
+</header>
+<div class="franja" aria-hidden="true"></div>
+
+<main>
+  <section class="sec">
+    <div class="wrap">
+      <h2 class="sec-titulo">Cómo <em>funciona</em></h2>
+      <div class="pasos">
+        <div class="paso"><b>1</b><h3>Eliminatoria en tu salón</h3><p>Prepa 2, 4 y 6; PAS 2, 4, 6 y 8, y los tres grupos de Agros juegan entre sí y eligen a su campeón de ping pong y a su pareja de futbolito.</p></div>
+        <div class="paso"><b>2</b><h3>Inscripción aquí</h3><p>Cada salón inscribe a un solo campeón por juego. Administrativos y maestros inscriben los equipos que quieran.</p></div>
+        <div class="paso"><b>3</b><h3>Sorteo y llave</h3><p>Al cerrar inscripciones se sortea una llave de eliminación directa. Quien pierde, sale. Los resultados aparecen en esta página.</p></div>
+      </div>
+      <div class="fechas" id="fechas"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="inscripcion" style="padding-top:0">
+    <div class="wrap">
+      <h2 class="sec-titulo">Inscribe <em>a tu campeón</em></h2>
+      <div class="registro">
+        <form id="form" novalidate>
+          <div class="tabs" role="tablist" aria-label="Juego">
+            <button type="button" class="tab" role="tab" data-juego="Ping pong" aria-selected="true">🏓 Ping pong<small>1 jugador</small></button>
+            <button type="button" class="tab" role="tab" data-juego="Futbolito" aria-selected="false">⚽ Futbolito<small>pareja</small></button>
+          </div>
+          <div class="campo">
+            <label for="f-cat">¿A quién representan?</label>
+            <select id="f-cat"><option value="">Elige tu salón o categoría</option></select>
+          </div>
+          <div class="campo" id="c-equipo" hidden>
+            <label for="f-equipo">Nombre del equipo</label>
+            <input type="text" id="f-equipo" maxlength="40" autocomplete="off" placeholder="Ej. Los de Control Escolar">
+          </div>
+          <div class="campo">
+            <label for="f-j1" id="l-j1">Nombre del campeón</label>
+            <input type="text" id="f-j1" maxlength="60" autocomplete="off">
+          </div>
+          <div class="campo" id="c-j2" hidden>
+            <label for="f-j2">Nombre de la pareja</label>
+            <input type="text" id="f-j2" maxlength="60" autocomplete="off">
+          </div>
+          <div class="campo">
+            <label for="f-tel">WhatsApp de contacto</label>
+            <input type="tel" id="f-tel" inputmode="numeric" maxlength="14" placeholder="10 dígitos">
+            <p class="pista">Solo para avisar horarios de partido. No se publica.</p>
+          </div>
+          <p class="error" id="f-error" role="alert"></p>
+          <button class="btn" type="submit" id="f-enviar">Inscribir</button>
+        </form>
+        <div class="exito" id="exito" hidden>
+          <div class="big" aria-hidden="true">🏆</div>
+          <h3>¡Inscripción lista!</h3>
+          <p id="exito-txt"></p>
+          <button class="btn btn-claro" type="button" id="otra">Inscribir otro</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec cuadro-sec" id="cuadro">
+    <div class="wrap">
+      <h2 class="sec-titulo">El <em>cuadro</em></h2>
+      <p class="sec-sub" id="cuadro-sub">Se actualiza cada vez que el comité anota un resultado.</p>
+      <div class="tabs" role="tablist" aria-label="Juego del cuadro">
+        <button type="button" class="tab" role="tab" data-ver="Ping pong" aria-selected="true">🏓 Ping pong</button>
+        <button type="button" class="tab" role="tab" data-ver="Futbolito" aria-selected="false">⚽ Futbolito</button>
+      </div>
+      <div class="llave-caja" id="llave-caja"><p class="nota">Cargando…</p></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <strong>Franja Libre</strong> · Campus Concá · Sierra Gorda · UAQ · Semestre 2027-1
+  <div style="margin-top:8px"><a href="./">Volver a la Franja Libre</a></div>
+</footer>
+
+<script>
+// ===== CONEXIÓN CON LA HOJA DEL TORNEO =====
+// Pegar aquí la URL /exec de la aplicación web de Code-torneo-mesa.gs.
+// Mientras esté vacía, la página funciona en vista de prueba y no guarda nada.
+const SCRIPT_URL = "";
+
+const D = JSON.parse(document.getElementById('datos').textContent);
+const JUGADORES = { 'Ping pong': 1, 'Futbolito': 2 };
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const PASE = '— pase directo —';
+
+let estado = null;          // lo que entrega la hoja: categorías, inscritos y cuadros
+let juego = 'Ping pong';    // juego del formulario
+let ver = 'Ping pong';      // juego del cuadro
+
+$('fechas').innerHTML = D.fechas.map(f => '<span class="fecha"><b>' + esc(f.que) + ':</b> ' + esc(f.cuando) + '</span>').join('');
+
+// ---------- datos ----------
+function demo() {
+  const cats = D.categorias_prueba.map(n => ({ nombre:n, tipo:'Salón', ocupado:{} }))
+    .concat(D.libres_prueba.map(n => ({ nombre:n, tipo:'Libre', ocupado:{} })));
+  const pp = ['PAS 4','Prepa 6','Agros · grupo 2','Maestros · Los profes','PAS 8','Prepa 2','Administrativos · Biblioteca'];
+  const ins = { 'Ping pong': pp.map(e => ({ equipo:e })), 'Futbolito': [{equipo:'PAS 6'},{equipo:'Prepa 4'}] };
+  ['PAS 4','Prepa 6','Agros · grupo 2','PAS 8','Prepa 2'].forEach(n => { const c = cats.find(x => x.nombre === n); if (c) c.ocupado['Ping pong'] = true; });
+  cats.find(x => x.nombre === 'PAS 6').ocupado['Futbolito'] = true;
+  cats.find(x => x.nombre === 'Prepa 4').ocupado['Futbolito'] = true;
+  const cuadro = [
+    [ {a:'PAS 4', b:PASE, g:'PAS 4'}, {a:'Prepa 6', b:'Agros · grupo 2', g:'Prepa 6'},
+      {a:'Maestros · Los profes', b:'PAS 8', g:'PAS 8'}, {a:'Prepa 2', b:'Administrativos · Biblioteca', g:''} ],
+    [ {a:'PAS 4', b:'Prepa 6', g:''}, {a:'PAS 8', b:'', g:''} ],
+    [ {a:'', b:'', g:''} ]
+  ];
+  return { ok:true, categorias:cats, inscritos:ins, cuadros:{ 'Ping pong':cuadro, 'Futbolito':[] } };
+}
+
+function cargar() {
+  if (!SCRIPT_URL) { $('prueba').hidden = false; estado = demo(); pintar(); return; }
+  fetch(SCRIPT_URL).then(r => r.json()).then(d => { if (d && d.ok) { estado = d; pintar(); } else throw 0; })
+    .catch(() => { $('llave-caja').innerHTML = '<p class="nota">No se pudo cargar el cuadro. Recarga la página en un momento.</p>'; });
+}
+
+function pintar() { pintarCategorias(); pintarCuadro(); }
+
+// ---------- formulario ----------
+function pintarCategorias() {
+  if (!estado) return;
+  const sel = $('f-cat'), antes = sel.value;
+  const op = c => {
+    const lleno = c.tipo === 'Salón' && c.ocupado && c.ocupado[juego];
+    return '<option value="' + esc(c.nombre) + '"' + (lleno ? ' disabled' : '') + '>' + esc(c.nombre) + (lleno ? ' · ya inscrito' : '') + '</option>';
+  };
+  const salones = estado.categorias.filter(c => c.tipo === 'Salón');
+  const libres = estado.categorias.filter(c => c.tipo === 'Libre');
+  sel.innerHTML = '<option value="">Elige tu salón o categoría</option>' +
+    '<optgroup label="Salones · un campeón por juego">' + salones.map(op).join('') + '</optgroup>' +
+    '<optgroup label="Equipos libres">' + libres.map(op).join('') + '</optgroup>';
+  const sigue = [...sel.options].find(o => o.value === antes && !o.disabled);
+  sel.value = sigue ? antes : '';
+  ajustarCampos();
+}
+
+function catActual() { return estado && estado.categorias.find(c => c.nombre === $('f-cat').value); }
+
+function ajustarCampos() {
+  const c = catActual();
+  const libre = c && c.tipo === 'Libre';
+  const pareja = JUGADORES[juego] === 2;
+  $('c-equipo').hidden = !libre;
+  $('c-j2').hidden = !pareja;
+  $('l-j1').textContent = pareja ? (libre ? 'Jugador 1' : 'Campeón 1') : (libre ? 'Nombre de quien juega' : 'Nombre del campeón');
+  document.querySelector('label[for="f-j2"]').textContent = libre ? 'Jugador 2' : 'Campeón 2';
+}
+
+document.querySelectorAll('[data-juego]').forEach(b => b.addEventListener('click', () => {
+  juego = b.dataset.juego;
+  document.querySelectorAll('[data-juego]').forEach(x => x.setAttribute('aria-selected', String(x === b)));
+  pintarCategorias();
+}));
+$('f-cat').addEventListener('change', ajustarCampos);
+
+$('form').addEventListener('submit', ev => {
+  ev.preventDefault();
+  const c = catActual();
+  const tel = $('f-tel').value.replace(/\D/g, '').slice(-10);
+  const jug = [$('f-j1').value.trim()];
+  if (JUGADORES[juego] === 2) jug.push($('f-j2').value.trim());
+  const error = m => { $('f-error').textContent = m; };
+  if (!c) return error('Elige tu salón o categoría.');
+  if (c.tipo === 'Libre' && $('f-equipo').value.trim().length < 3) return error('Ponle nombre a tu equipo.');
+  if (jug.some(n => n.length < 5)) return error('Escribe nombre y apellido de ' + (jug.length > 1 ? 'cada jugador.' : 'quien juega.'));
+  if (tel.length !== 10) return error('El WhatsApp debe tener 10 dígitos.');
+  error('');
+  const datos = { juego, categoria:c.nombre, equipo:$('f-equipo').value.trim(), jugadores:jug, telefono:tel };
+  const btn = $('f-enviar'); btn.disabled = true; btn.textContent = 'Enviando…';
+  const fin = () => { btn.disabled = false; btn.textContent = 'Inscribir'; };
+  if (!SCRIPT_URL) { setTimeout(() => { fin(); listo(c.tipo === 'Libre' ? c.nombre + ' · ' + datos.equipo : c.nombre); }, 500); return; }
+  fetch(SCRIPT_URL, { method:'POST', headers:{ 'Content-Type':'text/plain;charset=utf-8' }, body:JSON.stringify(datos) })
+    .then(r => r.json()).then(d => {
+      fin();
+      if (d.ok) { listo(d.equipo); cargar(); return; }
+      const msj = {
+        salon: c.nombre + ' ya tiene campeón de ' + juego.toLowerCase() + ' inscrito. Si hay un error, avisa al comité.',
+        nombre: 'Ya hay un equipo con ese nombre en ' + juego.toLowerCase() + '. Elige otro.',
+        cerrado: 'Las inscripciones de ' + juego.toLowerCase() + ' ya cerraron: el sorteo está hecho.',
+        ocupado: 'Hay muchas inscripciones al mismo tiempo. Intenta de nuevo en unos segundos.'
+      };
+      error(msj[d.motivo] || 'No se pudo inscribir. Revisa los datos e intenta de nuevo.');
+      if (d.motivo === 'salon') cargar();
+    }).catch(() => { fin(); error('No se pudo enviar. Revisa tu conexión.'); });
+});
+
+function listo(equipo) {
+  $('form').hidden = true; $('exito').hidden = false;
+  $('exito-txt').textContent = equipo + ' queda inscrito en ' + juego.toLowerCase() + '. El comité avisará por WhatsApp cuándo juegan.';
+}
+$('otra').addEventListener('click', () => {
+  $('form').reset(); $('exito').hidden = true; $('form').hidden = false; pintarCategorias();
+});
+
+// ---------- cuadro ----------
+function nombreRonda(i, total) {
+  const falta = total - i;
+  return falta === 1 ? 'Final' : falta === 2 ? 'Semifinal' : falta === 3 ? 'Cuartos' : falta === 4 ? 'Octavos' : 'Ronda ' + (i + 1);
+}
+
+function lado(nombre, g) {
+  if (nombre === PASE) return '<div class="lado pase">pase directo</div>';
+  if (!nombre) return '<div class="lado vacio">por definir</div>';
+  const cl = g ? (g === nombre ? ' gana' : ' pierde') : '';
+  return '<div class="lado' + cl + '"><span>' + esc(nombre) + '</span></div>';
+}
+
+function pintarCuadro() {
+  if (!estado) return;
+  const rondas = (estado.cuadros[ver] || []).filter(Boolean);
+  const ins = estado.inscritos[ver] || [];
+  if (!rondas.length) {
+    const faltan = estado.categorias.filter(c => c.tipo === 'Salón' && !(c.ocupado && c.ocupado[ver]));
+    $('cuadro-sub').textContent = 'El sorteo se hace al cerrar inscripciones. Mientras, estos son los inscritos.';
+    $('llave-caja').innerHTML = (ins.length
+      ? '<div class="inscritos">' + ins.map(x => '<span class="chip">' + esc(x.equipo) + '</span>').join('') + '</div>'
+      : '<p class="nota">Aún no hay inscritos en ' + ver.toLowerCase() + '.</p>') +
+      (faltan.length ? '<p class="nota">Faltan por inscribir su campeón:</p><div class="inscritos">' +
+        faltan.map(c => '<span class="chip falta">' + esc(c.nombre) + '</span>').join('') + '</div>' : '');
+    return;
+  }
+  $('cuadro-sub').textContent = 'Eliminación directa. Se actualiza cada vez que el comité anota un resultado.';
+  const final = rondas[rondas.length - 1][0];
+  const campeon = final && final.g;
+  $('llave-caja').innerHTML = '<div class="llave">' + rondas.map((r, i) =>
+    '<div class="ronda"><h4>' + nombreRonda(i, rondas.length) + '</h4><div class="partidos">' +
+    r.map(p => '<div class="partido">' + lado(p.a, p.g) + lado(p.b, p.g) + '</div>').join('') + '</div></div>'
+  ).join('') + '<div class="ronda campeon"><h4>Campeón</h4><div class="partidos"><div><div class="copa" aria-hidden="true">🏆</div><b>' + (campeon ? esc(campeon) : 'por definir') + '</b></div></div></div></div>';
+}
+
+document.querySelectorAll('[data-ver]').forEach(b => b.addEventListener('click', () => {
+  ver = b.dataset.ver;
+  document.querySelectorAll('[data-ver]').forEach(x => x.setAttribute('aria-selected', String(x === b)));
+  pintarCuadro();
+}));
+
+cargar();
+</script>
+</body>
+</html>
