@@ -30,7 +30,7 @@ const COLS_PAR = ['Juego', 'Ronda', 'Partido', 'Lado A', 'Lado B', 'Ganador'];
 const CATEGORIAS_INICIALES = [
   ['Prepa 2', 'Salón'], ['Prepa 4', 'Salón'], ['Prepa 6', 'Salón'],
   ['PAS 2', 'Salón'], ['PAS 4', 'Salón'], ['PAS 6', 'Salón'], ['PAS 8', 'Salón'],
-  ['Agros · grupo 1', 'Salón'], ['Agros · grupo 2', 'Salón'], ['Agros · grupo 3', 'Salón'],
+  ['Agros 1', 'Salón'], ['Agros 2', 'Salón'], ['Agros 5', 'Salón'], ['Agros 7', 'Salón'],
   ['Administrativos', 'Libre'], ['Maestros', 'Libre']
 ];
 

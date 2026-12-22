@@ -31,7 +31,7 @@
   ],
   "categorias_prueba": [
     "Prepa 2", "Prepa 4", "Prepa 6", "PAS 2", "PAS 4", "PAS 6", "PAS 8",
-    "Agros · grupo 1", "Agros · grupo 2", "Agros · grupo 3"
+    "Agros 1", "Agros 2", "Agros 5", "Agros 7"
   ],
   "libres_prueba": ["Administrativos", "Maestros"]
 }
@@ -157,7 +157,7 @@ footer strong { color:var(--oc); }
     <div class="wrap">
       <h2 class="sec-titulo">Cómo <em>funciona</em></h2>
       <div class="pasos">
-        <div class="paso"><b>1</b><h3>Eliminatoria en tu salón</h3><p>Prepa 2, 4 y 6; PAS 2, 4, 6 y 8, y los tres grupos de Agros juegan entre sí y eligen a su campeón de ping pong y a su pareja de futbolito.</p></div>
+        <div class="paso"><b>1</b><h3>Eliminatoria en tu salón</h3><p>Prepa 2, 4 y 6; PAS 2, 4, 6 y 8, y Agros 1, 2, 5 y 7 juegan entre sí y eligen a su campeón de ping pong y a su pareja de futbolito.</p></div>
         <div class="paso"><b>2</b><h3>Inscripción aquí</h3><p>Cada salón inscribe a un solo campeón por juego. Administrativos y maestros inscriben los equipos que quieran.</p></div>
         <div class="paso"><b>3</b><h3>Sorteo y llave</h3><p>Al cerrar inscripciones se sortea una llave de eliminación directa. Quien pierde, sale. Los resultados aparecen en esta página.</p></div>
       </div>
@@ -248,13 +248,13 @@ $('fechas').innerHTML = D.fechas.map(f => '<span class="fecha"><b>' + esc(f.que)
 function demo() {
   const cats = D.categorias_prueba.map(n => ({ nombre:n, tipo:'Salón', ocupado:{} }))
     .concat(D.libres_prueba.map(n => ({ nombre:n, tipo:'Libre', ocupado:{} })));
-  const pp = ['PAS 4','Prepa 6','Agros · grupo 2','Maestros · Los profes','PAS 8','Prepa 2','Administrativos · Biblioteca'];
+  const pp = ['PAS 4','Prepa 6','Agros 2','Maestros · Los profes','PAS 8','Prepa 2','Administrativos · Biblioteca'];
   const ins = { 'Ping pong': pp.map(e => ({ equipo:e })), 'Futbolito': [{equipo:'PAS 6'},{equipo:'Prepa 4'}] };
-  ['PAS 4','Prepa 6','Agros · grupo 2','PAS 8','Prepa 2'].forEach(n => { const c = cats.find(x => x.nombre === n); if (c) c.ocupado['Ping pong'] = true; });
+  ['PAS 4','Prepa 6','Agros 2','PAS 8','Prepa 2'].forEach(n => { const c = cats.find(x => x.nombre === n); if (c) c.ocupado['Ping pong'] = true; });
   cats.find(x => x.nombre === 'PAS 6').ocupado['Futbolito'] = true;
   cats.find(x => x.nombre === 'Prepa 4').ocupado['Futbolito'] = true;
   const cuadro = [
-    [ {a:'PAS 4', b:PASE, g:'PAS 4'}, {a:'Prepa 6', b:'Agros · grupo 2', g:'Prepa 6'},
+    [ {a:'PAS 4', b:PASE, g:'PAS 4'}, {a:'Prepa 6', b:'Agros 2', g:'Prepa 6'},
       {a:'Maestros · Los profes', b:'PAS 8', g:'PAS 8'}, {a:'Prepa 2', b:'Administrativos · Biblioteca', g:''} ],
     [ {a:'PAS 4', b:'Prepa 6', g:''}, {a:'PAS 8', b:'', g:''} ],
     [ {a:'', b:'', g:''} ]
