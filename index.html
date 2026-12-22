@@ -50,6 +50,10 @@
       {"clave": "Feria · Taller ambiental",      "nombre": "Taller ambiental",      "quien": "Jhoana",                   "icono": "🌱", "texto": "Ideas prácticas para cuidar el lugar donde vivimos y estudiamos."}
     ]
   },
+  "torneos": [
+    {"nombre": "Torneo de mesa", "deportes": "Ping pong y futbolito", "iconos": "🏓⚽", "url": "torneo",
+     "texto": "Cada salón saca a su campeón. Luego se enfrentan todos en una sola llave."}
+  ],
   "festejos": [
     {"sem": "Jue", "dia": "11", "mes": "Feb", "titulo": "Día del amor y la amistad", "icono": "💛"},
     {"sem": "Jue", "dia": "29", "mes": "Abr", "titulo": "Día del niño", "icono": "🎈"},
@@ -96,13 +100,21 @@ a { color:inherit; }
   padding:10px 20px; font-size:14.5px; font-weight:600; letter-spacing:.01em;
 }
 .pill b { color:var(--oc); font-weight:700; }
-.saltos { display:flex; justify-content:center; flex-wrap:wrap; gap:8px; margin:20px 0 26px; }
+.hero .pill { margin-bottom:24px; }
+.saltos {
+  position:sticky; top:0; z-index:30; display:flex; gap:8px; overflow-x:auto; scrollbar-width:none;
+  padding:10px 12px; background:rgba(247,244,228,.94); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+  box-shadow:0 4px 14px rgba(26,58,42,.08);
+}
+.saltos::-webkit-scrollbar { display:none; }
+@media (min-width:600px) { .saltos { justify-content:center; } }
 .saltos a {
-  text-decoration:none; font-size:14.5px; font-weight:600; color:var(--verde);
-  border:1.5px solid rgba(11,86,63,.4); border-radius:30px; padding:10px 16px; min-height:44px;
+  flex-shrink:0; text-decoration:none; font-size:14.5px; font-weight:600; color:var(--verde);
+  border:1.5px solid rgba(11,86,63,.4); border-radius:30px; padding:8px 16px; min-height:40px;
   display:inline-flex; align-items:center; transition:background .15s, color .15s;
 }
-.saltos a:hover { background:var(--verde); color:#fff; }
+.saltos a:hover, .saltos a.activo { background:var(--verde); color:#fff; border-color:var(--verde); }
+#martes, #jueves, #feria, #torneos, #festejos { scroll-margin-top:66px; }
 .franjas {
   height:14px; margin:0 -16px;
   background:repeating-linear-gradient(-55deg,
@@ -189,6 +201,36 @@ a { color:inherit; }
 
 .festejos .sec-sub { margin-bottom:24px; }
 .fiestas { display:grid; gap:14px; max-width:760px; margin:0 auto; }
+@media (max-width:759px) {
+  .fiestas { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; gap:12px; margin:0 -16px; padding:4px 16px 14px; scrollbar-width:none; }
+  .fiestas::-webkit-scrollbar { display:none; }
+  .fiesta { flex:0 0 78%; scroll-snap-align:center; }
+}
+.fiestas-pista { text-align:center; font-size:13px; color:var(--gris); margin-top:4px; }
+@media (min-width:760px) { .fiestas-pista { display:none; } }
+
+/* TORNEOS VIGENTES */
+.torneos { padding:8px 0 44px; }
+.torneo-card {
+  display:flex; align-items:center; gap:16px; text-decoration:none; color:#fff; border-radius:24px; padding:22px 20px;
+  max-width:760px; margin:14px auto 0; position:relative; overflow:hidden; border:3px solid #fff;
+  background:repeating-linear-gradient(90deg, #14603F 0 40px, #0F4F33 40px 80px);
+  box-shadow:0 12px 28px rgba(15,79,51,.28); transition:transform .15s;
+}
+.torneo-card::before { content:''; position:absolute; left:50%; top:50%; width:150px; height:150px; margin:-75px 0 0 -75px; border:2px solid rgba(255,255,255,.16); border-radius:50%; }
+.torneo-card::after { content:''; position:absolute; left:50%; top:0; bottom:0; width:2px; background:rgba(255,255,255,.16); }
+.torneo-card:hover { transform:translateY(-2px); }
+.torneo-card > * { position:relative; z-index:1; }
+.torneo-ico { font-size:38px; line-height:1; flex-shrink:0; letter-spacing:-4px; }
+.torneo-card .ojo { color:var(--oc); font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; }
+.torneo-card h2 { font-family:var(--serif); font-weight:900; font-size:clamp(24px, 6vw, 32px); line-height:1.05; margin-top:2px; }
+.torneo-card p.txt { font-size:14.5px; color:rgba(255,255,255,.88); margin-top:6px; }
+.torneo-card .ir { display:inline-block; margin-top:12px; background:var(--oc); color:#3A2A10; font-weight:700; font-size:14.5px; border-radius:30px; padding:9px 18px; }
+
+/* COMPARTIR */
+.comparte { text-align:center; margin-top:24px; }
+.btn-wa { display:inline-flex; align-items:center; gap:8px; background:#1F8F4E; color:#fff; text-decoration:none; font-weight:700; font-size:15px; border-radius:40px; padding:12px 20px; box-shadow:0 6px 16px rgba(31,143,78,.28); }
+.btn-wa svg { width:19px; height:19px; fill:currentColor; }
 @media (min-width:700px) { .fiestas { grid-template-columns:1fr 1fr; } }
 .fiesta { background:var(--papel); border-radius:18px; padding:16px; display:flex; align-items:center; gap:16px; box-shadow:0 8px 22px rgba(26,58,42,.09); }
 .fiesta .ficha { --fc:var(--jue); box-shadow:0 4px 12px rgba(0,0,0,.14); }
@@ -263,14 +305,16 @@ footer a { display:inline-block; padding:12px 6px; }
   </div>
   <p class="lema">un tiempo que es tuyo</p>
   <p class="pill"><b>Martes y jueves</b> · 11:00 – 13:00 h</p>
-  <nav class="saltos" aria-label="Secciones">
-    <a href="#talleres">Talleres</a>
-    <a href="#feria">Feria de Saberes</a>
-    <a href="#festejos">Festejos</a>
-    <a href="torneo">Torneo de mesa</a>
-  </nav>
   <div class="franjas" aria-hidden="true"></div>
 </header>
+
+<nav class="saltos" id="saltos" aria-label="Secciones">
+  <a href="#martes">Martes</a>
+  <a href="#jueves">Jueves</a>
+  <a href="#feria">Feria</a>
+  <a href="#torneos" data-si-torneos>Torneos</a>
+  <a href="#festejos">Festejos</a>
+</nav>
 
 <main>
   <section class="sec" id="talleres">
@@ -279,11 +323,17 @@ footer a { display:inline-block; padding:12px 6px; }
       <p class="sec-sub">Cada semana, todo el semestre. Al inscribirte recibes el enlace para entrar al grupo de WhatsApp de tu taller.</p>
       <div class="dias" id="dias"></div>
       <noscript><p class="sec-sub">Para ver los talleres e inscribirte, activa JavaScript en tu navegador.</p></noscript>
+      <div class="comparte"><a class="btn-wa" data-compartir="general" href="#" target="_blank" rel="noopener">Invita a alguien por WhatsApp</a></div>
     </div>
   </section>
 
+  <section class="torneos" id="torneos" hidden>
+    <div class="wrap" id="torneos-in"></div>
+  </section>
+
   <section class="banda feria" id="feria">
-    <div class="wrap"><div class="fila" id="feria-in"></div><div class="saberes" id="saberes"></div></div>
+    <div class="wrap"><div class="fila" id="feria-in"></div><div class="saberes" id="saberes"></div>
+      <div class="comparte"><a class="btn-wa" data-compartir="feria" href="#" target="_blank" rel="noopener">Comparte la Feria por WhatsApp</a></div></div>
   </section>
 
   <section class="sec festejos" id="festejos">
@@ -291,6 +341,7 @@ footer a { display:inline-block; padding:12px 6px; }
       <h2 class="sec-titulo">Festejos <em>en la Franja</em></h2>
       <p class="sec-sub">Se celebran el jueves inmediato anterior a la fecha.</p>
       <div class="fiestas" id="fiestas"></div>
+      <p class="fiestas-pista">Desliza para ver todos →</p>
     </div>
   </section>
 </main>
@@ -392,7 +443,7 @@ function pintarTalleres() {
   const dias = [['M', 'Martes'], ['J', 'Jueves']];
   $('dias').innerHTML = dias.map(([d, nombre]) => {
     const lista = D.talleres.filter(t => t.dia === d);
-    return '<section class="dia ' + d + '"><div class="dia-cab"><h3>' + nombre + '</h3><span>' + lista.length + ' talleres</span></div><ul style="list-style:none">' +
+    return '<section class="dia ' + d + '" id="' + nombre.toLowerCase() + '"><div class="dia-cab"><h3>' + nombre + '</h3><span>' + lista.length + ' talleres</span></div><ul style="list-style:none">' +
       lista.map(t => '<li class="t"><div class="t-ico" aria-hidden="true">' + t.icono + '</div><div>' +
         '<div class="t-cab"><h4 class="t-nom">' + esc(t.nombre) + '</h4>' + accion(t) + '</div>' +
         '<p class="t-hora"><b>' + esc(t.hora) + '</b><span>' + esc(t.lugar) + '</span></p>' +
@@ -411,6 +462,13 @@ function pintarSaberes() {
   $('saberes').innerHTML = (D.feria.talleres || []).map(t => '<div class="saber"><div class="saber-cab"><h3><span aria-hidden="true">' + t.icono + '</span>' + esc(t.nombre) + '</h3>' + accion(t) + '</div><p class="quien">con ' + esc(t.quien) + '</p><p>' + esc(t.texto) + '</p>' + estado(t) + '</div>').join('');
 }
 function pintar() { pintarTalleres(); pintarSaberes(); }
+
+function pintarTorneos() {
+  const lista = D.torneos || [];
+  $('torneos').hidden = !lista.length;
+  document.querySelectorAll('[data-si-torneos]').forEach(a => { a.hidden = !lista.length; a.textContent = lista.length === 1 ? 'Torneo' : 'Torneos'; });
+  $('torneos-in').innerHTML = lista.map(t => '<a class="torneo-card" href="' + esc(t.url) + '"><span class="torneo-ico" aria-hidden="true">' + t.iconos + '</span><div><p class="ojo">Torneo vigente · ' + esc(t.deportes) + '</p><h2>' + esc(t.nombre) + '</h2><p class="txt">' + esc(t.texto) + '</p><span class="ir">Ver el torneo →</span></div></a>').join('');
+}
 
 // ===== VENTANA DE INSCRIPCIÓN =====
 function abrir(t, boton) {
@@ -478,7 +536,31 @@ function enviar(ev) {
 }
 
 // ===== ARRANQUE =====
-pintar(); pintarEventos();
+pintar(); pintarEventos(); pintarTorneos();
+
+const URL_SITIO = 'https://franjalibre.campusconcauaq.workers.dev/';
+const MENSAJES = {
+  general: '🐇 Franja Libre 2027-1: talleres de martes y jueves, Feria de Saberes y más. Aparta tu lugar aquí: ' + URL_SITIO,
+  feria: '🎪 Feria de Intercambio de Saberes · ' + D.feria.fecha.sem + ' ' + D.feria.fecha.dia + ' ' + D.feria.fecha.mes + '. Aparta tu lugar en un taller: ' + URL_SITIO + '#feria'
+};
+document.querySelectorAll('[data-compartir]').forEach(a => {
+  a.href = 'https://wa.me/?text=' + encodeURIComponent(MENSAJES[a.dataset.compartir] || MENSAJES.general);
+  a.insertAdjacentHTML('afterbegin', WA);
+});
+
+// Menú fijo: marca la sección que se está viendo.
+if ('IntersectionObserver' in window) {
+  const enlaces = [...document.querySelectorAll('#saltos a')];
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    enlaces.forEach(a => {
+      const on = a.getAttribute('href') === '#' + e.target.id;
+      a.classList.toggle('activo', on);
+      if (on) { const n = $('saltos'); n.scrollTo({ left: a.offsetLeft - (n.clientWidth - a.offsetWidth) / 2, behavior:'smooth' }); }
+    });
+  }), { rootMargin:'-70px 0px -60% 0px' });
+  enlaces.forEach(a => { const el = document.querySelector(a.getAttribute('href')); if (el) io.observe(el); });
+}
 document.addEventListener('click', e => {
   const b = e.target.closest('button[data-t]');
   if (b) abrir(TODOS[+b.dataset.t], b);
