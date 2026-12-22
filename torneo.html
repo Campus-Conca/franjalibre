@@ -134,20 +134,112 @@ h1 em { font-style:italic; color:var(--vc); }
 footer { background:#13291e; color:var(--vc); text-align:center; padding:24px 16px 28px; font-size:13.5px; }
 footer a { color:var(--vc); }
 footer strong { color:var(--oc); }
+
+/* ===== CANCHA: estilo del torneo de mesa ===== */
+:root { --mesa:#1F5FA8; --mesa-o:#174C88; --pasto:#14603F; --pasto-o:#0F4F33; --bola:#FFF6E0; --rojo:#D64933; }
+header.cancha {
+  background:
+    repeating-linear-gradient(90deg, var(--pasto) 0 46px, var(--pasto-o) 46px 92px);
+  padding:20px 16px 34px;
+}
+header.cancha::before {
+  content:''; position:absolute; left:50%; top:50%; width:230px; height:230px; margin:-115px 0 0 -115px;
+  border:2px solid rgba(255,255,255,.16); border-radius:50%; background:none;
+}
+header.cancha::after { content:''; position:absolute; left:50%; top:0; bottom:0; width:2px; margin-left:-1px; background:rgba(255,255,255,.16); }
+header.cancha .lema { color:rgba(255,255,255,.9); }
+header.cancha h1 { text-shadow:0 3px 0 rgba(0,0,0,.18); }
+header.cancha h1 em { color:var(--oc); }
+.escena { display:block; width:min(330px, 88%); height:auto; margin:4px auto 2px; overflow:visible; }
+.escena .bola { animation:rebote 1.6s ease-in-out infinite alternate; transform-box:fill-box; transform-origin:center; }
+@keyframes rebote {
+  0%   { transform:translate(0, 0); }
+  50%  { transform:translate(105px, -46px); }
+  100% { transform:translate(210px, 0); }
+}
+.escena .sombra { animation:sombra 1.6s ease-in-out infinite alternate; transform-box:fill-box; transform-origin:center; }
+@keyframes sombra { 0% { transform:translateX(0); } 100% { transform:translateX(210px); } }
+
+.juegos { gap:10px; flex-wrap:nowrap; }
+.juego-card { display:flex; align-items:center; gap:10px; text-align:left; border-radius:16px; padding:10px 14px 10px 10px; flex:1; max-width:190px;
+  color:#fff; font-weight:600; font-size:14px; line-height:1.25; box-shadow:0 6px 16px rgba(0,0,0,.22); border:2px solid rgba(255,255,255,.85); }
+.juego-card .ico { font-size:30px; line-height:1; }
+.juego-card b { display:block; font-family:var(--serif); font-weight:900; font-size:19px; }
+.juego-card.pp { background:var(--mesa); }
+.juego-card.fb { background:repeating-linear-gradient(90deg, var(--pasto) 0 18px, var(--pasto-o) 18px 36px); }
+
+.paso { position:relative; overflow:hidden; border-top:5px solid var(--oc); }
+.paso:nth-child(2) { border-top-color:var(--mesa); }
+.paso:nth-child(3) { border-top-color:var(--pasto); }
+.paso .emoji { position:absolute; right:12px; top:10px; font-size:30px; opacity:.9; }
+
+.invita { background:var(--papel); border-radius:20px; padding:18px; margin:26px auto 0; max-width:560px; display:flex; gap:14px; align-items:center; box-shadow:0 2px 10px rgba(26,58,42,.06); }
+.invita img { width:64px; height:auto; flex-shrink:0; }
+.invita p { font-size:15px; }
+.invita p b { font-family:var(--serif); font-size:18px; display:block; line-height:1.2; }
+.btn-wa { display:inline-flex; align-items:center; justify-content:center; gap:8px; background:#1F8F4E; color:#fff; text-decoration:none; font:700 15px var(--sans); border-radius:40px; padding:11px 18px; margin-top:10px; }
+.btn-wa svg { width:19px; height:19px; fill:currentColor; }
+.exito .btn-wa { width:100%; padding:14px; font-size:16px; }
+
+.tabs .tab[data-juego] { border:2px solid transparent; transition:transform .15s; }
+.tab[data-juego="Ping pong"][aria-selected="true"] { background:var(--mesa); }
+.tab[data-juego="Futbolito"][aria-selected="true"] { background:repeating-linear-gradient(90deg, var(--pasto) 0 20px, var(--pasto-o) 20px 40px); }
+.tab[data-juego][aria-selected="true"] { color:#fff; box-shadow:0 4px 12px rgba(0,0,0,.18); transform:translateY(-1px); }
+.btn { box-shadow:0 6px 16px rgba(11,86,63,.28); }
+
+.cuadro-sec { position:relative; overflow:hidden; background:
+  radial-gradient(circle at 50% 0, rgba(232,168,90,.18), transparent 55%),
+  repeating-linear-gradient(90deg, #17372A 0 46px, #1A3D2F 46px 92px); }
+.avance { max-width:420px; margin:18px auto 0; }
+.avance p { font-size:14px; text-align:center; color:rgba(247,244,228,.85); }
+.avance p b { color:var(--oc); font-size:18px; }
+.barra { height:12px; border-radius:12px; background:rgba(247,244,228,.14); overflow:hidden; margin-top:8px; }
+.barra i { display:block; height:100%; border-radius:12px; background:linear-gradient(90deg, var(--oc), #F4C783); transition:width .8s ease; }
+.campeon .copa { filter:drop-shadow(0 0 14px rgba(232,168,90,.55)); }
+
+.flota { position:fixed; left:12px; right:12px; bottom:12px; z-index:20; display:flex; gap:8px; transition:transform .25s, opacity .25s; }
+.flota .btn { margin:0; flex:1; }
+.flota .btn-wa { margin:0; padding:0; width:52px; flex-shrink:0; border-radius:50%; box-shadow:0 6px 16px rgba(0,0,0,.2); }
+.flota.fuera { transform:translateY(130%); opacity:0; pointer-events:none; }
+@media (min-width:760px) { .flota { display:none; } }
+body { padding-bottom:76px; }
+@media (min-width:760px) { body { padding-bottom:0; } }
+
+.aparece { opacity:0; transform:translateY(14px); transition:opacity .5s ease, transform .5s ease; }
+.aparece.visto { opacity:1; transform:none; }
+@media (prefers-reduced-motion: reduce) {
+  .escena .bola, .escena .sombra { animation:none; }
+  .aparece { opacity:1; transform:none; transition:none; }
+  .flota, .barra i, .tabs .tab[data-juego] { transition:none; }
+}
 </style>
 </head>
 <body>
 
 <div class="prueba" id="prueba" hidden>Vista de prueba · la inscripción todavía no guarda en la hoja y el cuadro es un ejemplo</div>
 
-<header>
+<header class="cancha">
   <a class="volver" href="./">← Franja Libre 2027-1</a>
   <p class="ojo">Torneo de mesa</p>
   <h1>Campeones <em>del campus</em></h1>
+  <svg class="escena" viewBox="0 0 320 110" aria-hidden="true">
+    <ellipse class="sombra" cx="55" cy="101" rx="9" ry="3" fill="rgba(0,0,0,.25)"/>
+    <g transform="rotate(-25 30 70)">
+      <rect x="26" y="74" width="9" height="30" rx="4" fill="#C98A4B"/>
+      <circle cx="30" cy="58" r="24" fill="#D64933" stroke="#fff" stroke-width="3"/>
+    </g>
+    <circle class="bola" cx="55" cy="90" r="8" fill="#FFF6E0" stroke="#E8A85A" stroke-width="2"/>
+    <line x1="292" y1="8" x2="292" y2="104" stroke="#cfd8d2" stroke-width="4" stroke-linecap="round"/>
+    <g>
+      <circle cx="292" cy="40" r="11" fill="#0D47A1" stroke="#fff" stroke-width="2.5"/>
+      <rect x="282" y="50" width="20" height="30" rx="6" fill="#0D47A1" stroke="#fff" stroke-width="2.5"/>
+      <rect x="285" y="78" width="14" height="20" rx="4" fill="#E8A85A" stroke="#fff" stroke-width="2.5"/>
+    </g>
+  </svg>
   <p class="lema">Cada salón saca a su campeón. Luego se enfrentan todos en una sola llave, junto con los equipos de administrativos y maestros.</p>
   <div class="juegos">
-    <span class="juego-pill">🏓 Ping pong · <b>individual</b></span>
-    <span class="juego-pill">⚽ Futbolito · <b>en parejas</b></span>
+    <span class="juego-card pp"><span class="ico" aria-hidden="true">🏓</span><span><b>Ping pong</b>individual</span></span>
+    <span class="juego-card fb"><span class="ico" aria-hidden="true">⚽</span><span><b>Futbolito</b>en parejas</span></span>
   </div>
 </header>
 <div class="franja" aria-hidden="true"></div>
@@ -157,11 +249,16 @@ footer strong { color:var(--oc); }
     <div class="wrap">
       <h2 class="sec-titulo">Cómo <em>funciona</em></h2>
       <div class="pasos">
-        <div class="paso"><b>1</b><h3>Eliminatoria en tu salón</h3><p>Prepa 2, 4 y 6; PAS 2, 4, 6 y 8, y Agros 1, 2, 5 y 7 juegan entre sí y eligen a su campeón de ping pong y a su pareja de futbolito.</p></div>
-        <div class="paso"><b>2</b><h3>Inscripción aquí</h3><p>Cada salón inscribe a un solo campeón por juego. Administrativos y maestros inscriben los equipos que quieran.</p></div>
-        <div class="paso"><b>3</b><h3>Sorteo y llave</h3><p>Al cerrar inscripciones se sortea una llave de eliminación directa. Quien pierde, sale. Los resultados aparecen en esta página.</p></div>
+        <div class="paso aparece"><span class="emoji" aria-hidden="true">🏫</span><b>1</b><h3>Eliminatoria en tu salón</h3><p>Prepa 2, 4 y 6; PAS 2, 4, 6 y 8, y Agros 1, 2, 5 y 7 juegan entre sí y eligen a su campeón de ping pong y a su pareja de futbolito.</p></div>
+        <div class="paso aparece"><span class="emoji" aria-hidden="true">✍️</span><b>2</b><h3>Inscripción aquí</h3><p>Cada salón inscribe a un solo campeón por juego. Administrativos y maestros inscriben los equipos que quieran.</p></div>
+        <div class="paso aparece"><span class="emoji" aria-hidden="true">🏆</span><b>3</b><h3>Sorteo y llave</h3><p>Al cerrar inscripciones se sortea una llave de eliminación directa. Quien pierde, sale. Los resultados aparecen en esta página.</p></div>
       </div>
       <div class="fechas" id="fechas"></div>
+      <div class="invita aparece">
+        <img src="conejo-guino.png" alt="" width="64" height="64">
+        <div><p><b>¿Tu salón ya tiene campeón?</b>Pásale el enlace a tu grupo.</p>
+        <a class="btn-wa" data-compartir href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c-5 0-9 3.6-9 8 0 1.9.7 3.6 1.9 5L4 21l5.2-1.5c.9.3 1.8.4 2.8.4 5 0 9-3.6 9-8s-4-8-9-8z"/></svg>Compartir por WhatsApp</a></div>
+      </div>
     </div>
   </section>
 
@@ -202,6 +299,7 @@ footer strong { color:var(--oc); }
           <div class="big" aria-hidden="true">🏆</div>
           <h3>¡Inscripción lista!</h3>
           <p id="exito-txt"></p>
+          <a class="btn-wa" data-compartir href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c-5 0-9 3.6-9 8 0 1.9.7 3.6 1.9 5L4 21l5.2-1.5c.9.3 1.8.4 2.8.4 5 0 9-3.6 9-8s-4-8-9-8z"/></svg>Avisar a mi grupo por WhatsApp</a>
           <button class="btn btn-claro" type="button" id="otra">Inscribir otro</button>
         </div>
       </div>
@@ -220,6 +318,11 @@ footer strong { color:var(--oc); }
     </div>
   </section>
 </main>
+
+<div class="flota" id="flota">
+  <a class="btn" href="#inscripcion" style="text-align:center;text-decoration:none">Inscribir a mi campeón</a>
+  <a class="btn-wa" data-compartir href="#" target="_blank" rel="noopener" aria-label="Compartir por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c-5 0-9 3.6-9 8 0 1.9.7 3.6 1.9 5L4 21l5.2-1.5c.9.3 1.8.4 2.8.4 5 0 9-3.6 9-8s-4-8-9-8z"/></svg></a>
+</div>
 
 <footer>
   <strong>Franja Libre</strong> · Campus Concá · Sierra Gorda · UAQ · Semestre 2027-1
@@ -366,7 +469,9 @@ function pintarCuadro() {
   if (!rondas.length) {
     const faltan = estado.categorias.filter(c => c.tipo === 'Salón' && !(c.ocupado && c.ocupado[ver]));
     $('cuadro-sub').textContent = 'El sorteo se hace al cerrar inscripciones. Mientras, estos son los inscritos.';
-    $('llave-caja').innerHTML = (ins.length
+    const salones = estado.categorias.filter(c => c.tipo === 'Salón');
+    const listos = salones.length - faltan.length;
+    $('llave-caja').innerHTML = '<div class="avance"><p><b>' + listos + ' de ' + salones.length + '</b> salones ya tienen campeón de ' + ver.toLowerCase() + '</p><div class="barra"><i style="width:' + (salones.length ? Math.round(100 * listos / salones.length) : 0) + '%"></i></div></div>' + (ins.length
       ? '<div class="inscritos">' + ins.map(x => '<span class="chip">' + esc(x.equipo) + '</span>').join('') + '</div>'
       : '<p class="nota">Aún no hay inscritos en ' + ver.toLowerCase() + '.</p>') +
       (faltan.length ? '<p class="nota">Faltan por inscribir su campeón:</p><div class="inscritos">' +
@@ -387,6 +492,24 @@ document.querySelectorAll('[data-ver]').forEach(b => b.addEventListener('click',
   document.querySelectorAll('[data-ver]').forEach(x => x.setAttribute('aria-selected', String(x === b)));
   pintarCuadro();
 }));
+
+// ---------- compartir, avance y movimiento ----------
+const MENSAJE = '🏓⚽ Torneo de mesa de la Franja Libre: cada salón saca a su campeón de ping pong y su pareja de futbolito. Inscríbanse aquí: https://franjalibre.campusconcauaq.workers.dev/torneo';
+document.querySelectorAll('[data-compartir]').forEach(a => { a.href = 'https://wa.me/?text=' + encodeURIComponent(MENSAJE); });
+
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } }), { threshold:.15 });
+  document.querySelectorAll('.aparece').forEach(el => io.observe(el));
+  const flota = $('flota');
+  const vistos = new Set();
+  const io2 = new IntersectionObserver(es => {
+    es.forEach(e => e.isIntersecting ? vistos.add(e.target) : vistos.delete(e.target));
+    flota.classList.toggle('fuera', vistos.size > 0);
+  }, { threshold:.05 });
+  [document.querySelector('header'), $('inscripcion'), document.querySelector('footer')].forEach(el => io2.observe(el));
+} else {
+  document.querySelectorAll('.aparece').forEach(el => el.classList.add('visto'));
+}
 
 cargar();
 </script>
